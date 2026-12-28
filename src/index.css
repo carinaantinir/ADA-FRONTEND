@@ -1,0 +1,53 @@
+@import "tailwindcss"; 
+.service-card {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.service-card:hover,
+.service-card:focus-within {
+  border-color: rgba(255, 92, 154, 0.6);
+
+  box-shadow:
+    0 0 30px rgba(255, 92, 154, 0.15),
+    inset 0 0 20px rgba(255, 92, 154, 0.05);
+}
+
+.service-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    350px circle at var(--mouse-x) var(--mouse-y),
+    rgba(255, 92, 154, 0.22),
+    transparent 70%
+  );
+
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.service-card:hover .service-glow,
+.service-card:focus-within .service-glow {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-glow {
+    transition: none;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 110px;
+}
+
+#inicio {
+  scroll-margin-top: 0;
+}
