@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, lazy, Suspense } from 'react'
 import { flushSync } from 'react-dom'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -6,9 +6,10 @@ import Services from './components/Services'
 import Projects from './components/Projects'
 import AnimatedSection from './components/AnimatedSection'
 import Contact from './components/Contact'
-import Mystique from './components/Mystique'
 import { usePreferences } from './hooks/usePreferences'
 import TechStack from './components/TechStack'
+
+const Mystique = lazy(() => import('./components/Mystique'))
 
 function App() {
   const preferences = usePreferences()
@@ -40,10 +41,12 @@ function App() {
       />
 
       {pendingTheme && (
-        <Mystique
-          onReveal={revealTheme}
-          onComplete={() => setPendingTheme(null)}
-        />
+        <Suspense fallback={null}>
+          <Mystique
+            onReveal={revealTheme}
+            onComplete={() => setPendingTheme(null)}
+          />
+        </Suspense>
       )}
 
       <main className="overflow-x-clip">

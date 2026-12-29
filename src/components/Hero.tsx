@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import patagonia from '../assets/patagonia.png'
+import patagonia from '../assets/patagonia.webp'
 import {
   motion,
   useScroll,
@@ -145,7 +145,9 @@ export default function Hero() {
           }}
           className="mt-8 text-xl text-white/90 md:text-3xl"
         >
-          Beyond the interface.
+        
+        {isSpanish ? 'Más allá de la interfaz.' : 'Beyond the interface.'}
+
         </motion.p>
 
         <motion.p
