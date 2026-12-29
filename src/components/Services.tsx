@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react'
 import type { MouseEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   Code2,
   Layers,
@@ -14,43 +15,57 @@ const services = [
   {
     number: '01',
     title: 'Full Stack Development',
+    titleEn: 'Full Stack Development',
     description: 'Aplicaciones web y sistemas personalizados.',
+    descriptionEn: 'Custom web applications and software systems.',
     icon: Code2,
   },
   {
     number: '02',
     title: 'UX/UI Design',
+    titleEn: 'UX/UI Design',
     description: 'Experiencias digitales intuitivas y funcionales.',
+    descriptionEn: 'Intuitive and functional digital experiences.',
     icon: Layers,
   },
   {
     number: '03',
     title: 'Automatización',
+    titleEn: 'Automation',
     description: 'Optimización de procesos y tareas repetitivas.',
+    descriptionEn: 'Optimization of processes and repetitive tasks.',
     icon: Workflow,
   },
   {
     number: '04',
     title: 'Inteligencia Artificial',
+    titleEn: 'Artificial Intelligence',
     description: 'Integración de herramientas de IA en soluciones digitales.',
+    descriptionEn: 'Integration of AI tools into digital solutions.',
     icon: BrainCircuit,
   },
   {
     number: '05',
     title: 'Seguridad Digital',
+    titleEn: 'Digital Security',
     description: 'Desarrollo con buenas prácticas de seguridad.',
+    descriptionEn: 'Software development following security best practices.',
     icon: ShieldCheck,
   },
   {
     number: '06',
     title: 'Digital Health',
+    titleEn: 'Digital Health',
     description: 'Tecnología aplicada a la gestión sanitaria.',
+    descriptionEn: 'Technology applied to healthcare management.',
     icon: HeartPulse,
   },
 ]
 
 export default function Services() {
   const reduceMotion = useReducedMotion()
+  const { i18n } = useTranslation()
+  const isSpanish = i18n.language.startsWith('es')
 
   function handleMouseMove(event: MouseEvent<HTMLElement>) {
     const card = event.currentTarget
@@ -65,8 +80,6 @@ export default function Services() {
       id="servicios"
       className="relative min-h-screen overflow-hidden px-6 py-24 md:px-16"
     >
-      {/* ILUMINACIÓN AMBIENTAL */}
-
       <div className="pointer-events-none absolute -left-40 top-20
         h-96 w-96 rounded-full bg-pink-600/15 blur-[120px]"
       />
@@ -74,8 +87,6 @@ export default function Services() {
       <div className="pointer-events-none absolute -right-40 bottom-0
         h-96 w-96 rounded-full bg-violet-600/20 blur-[120px]"
       />
-
-      {/* TÍTULO */}
 
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 50 }}
@@ -85,27 +96,31 @@ export default function Services() {
         className="relative mb-16"
       >
         <span className="text-sm tracking-[0.4em] text-pink-400">
-          SOLUCIONES
+          {isSpanish ? 'SOLUCIONES' : 'SOLUTIONS'}
         </span>
 
         <h2 className="mt-5 text-5xl font-light md:text-7xl">
-          Ideas que se
+          {isSpanish ? 'Ideas que se' : 'Ideas that'}
           <span className="block text-pink-400">
-            convierten en soluciones.
+            {isSpanish
+              ? 'convierten en soluciones.'
+              : 'become solutions.'}
           </span>
         </h2>
 
         <p className="mt-6 max-w-xl text-lg text-gray-400">
-          Desarrollo, diseño y tecnología para potenciar
-          tus proyectos.
+          {isSpanish
+            ? 'Desarrollo, diseño y tecnología para potenciar tus proyectos.'
+            : 'Development, design and technology to empower your projects.'}
         </p>
       </motion.div>
-
-      {/* CARDS */}
 
       <div className="relative grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {services.map((service, index) => {
           const Icon = service.icon
+          const title = isSpanish
+            ? service.title
+            : service.titleEn
 
           return (
             <motion.article
@@ -134,35 +149,36 @@ export default function Services() {
               <div className="service-glow" />
 
               <div className="relative z-10">
-
                 <div className="flex items-center justify-between">
                   <Icon
                     size={38}
                     strokeWidth={1.3}
                     className="text-pink-400"
                   />
-
                 </div>
 
                 <h3 className="mt-8 text-2xl font-light">
-                  {service.title}
+                  {title}
                 </h3>
 
                 <p className="mt-4 leading-relaxed text-gray-400">
-                  {service.description}
+                  {isSpanish
+                    ? service.description
+                    : service.descriptionEn}
                 </p>
 
                 <a
                   href="#contacto"
-                  aria-label={`Consultar sobre ${service.title}`}
+                  aria-label={isSpanish
+                    ? `Consultar sobre ${title}`
+                    : `Inquire about ${title}`}
                   className="mt-6 inline-flex items-center gap-2
                     text-sm text-pink-300 transition-colors
                     hover:text-white"
                 >
-                  Consultar
+                  {isSpanish ? 'Consultar' : 'Inquire'}
                   <ArrowUpRight size={18} />
                 </a>
-
               </div>
             </motion.article>
           )

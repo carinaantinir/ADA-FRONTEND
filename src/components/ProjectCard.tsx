@@ -1,13 +1,27 @@
-import { motion, useReducedMotion } from "motion/react";
-import { Code2, ArrowUpRight } from "lucide-react";
-import type { Project } from "../data/projects";
+import { motion, useReducedMotion } from 'motion/react'
+import { Code2, ArrowUpRight } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import type { Project } from '../data/projects'
 
 interface ProjectCardProps {
-  project: Project;
+  project: Project
 }
 
 export default function ProjectCard({ project }: ProjectCardProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotion()
+  const { i18n } = useTranslation()
+  const isSpanish = i18n.language.startsWith('es')
+
+  const title = isSpanish ? project.title : project.titleEn
+
+  function translateTechnology(technology: string) {
+    if (isSpanish) return technology
+
+    if (technology === 'Algoritmos') return 'Algorithms'
+    if (technology === 'API REST') return 'REST API'
+
+    return technology
+  }
 
   return (
     <motion.article
@@ -19,10 +33,10 @@ export default function ProjectCard({ project }: ProjectCardProps) {
     >
       <img
         src={`${import.meta.env.BASE_URL}${project.image}`}
-        alt={project.title}
+        alt={title}
         loading="lazy"
         onError={(event) => {
-          event.currentTarget.style.display = "none";
+          event.currentTarget.style.display = 'none'
         }}
         className="absolute inset-0 h-full w-full
           object-cover transition-transform duration-700
@@ -36,15 +50,17 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
       <div className="relative z-10 p-8 md:p-12">
         <span className="text-xs uppercase tracking-[0.3em] text-pink-300">
-          {project.category}
+          {isSpanish ? project.categoryEs : project.category}
         </span>
 
         <h3 className="mt-4 text-4xl font-light md:text-6xl">
-          {project.title}
+          {title}
         </h3>
 
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-gray-300">
-          {project.description}
+          {isSpanish
+            ? project.description
+            : project.descriptionEn}
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2">
@@ -55,7 +71,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 bg-white/5 px-4 py-2 text-xs text-pink-200
                 backdrop-blur-xl"
             >
-              {technology}
+              {translateTechnology(technology)}
             </span>
           ))}
         </div>
@@ -74,12 +90,16 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 hover:border-pink-400 hover:bg-pink-400/10"
             >
               <Code2 size={18} />
-              {repository.label}
+
+              {isSpanish
+                ? repository.label
+                : repository.labelEn ?? repository.label}
+
               <ArrowUpRight size={16} />
             </a>
           ))}
         </div>
       </div>
     </motion.article>
-  );
+  )
 }

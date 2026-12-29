@@ -1,58 +1,62 @@
 import { useRef } from 'react'
 import patagonia from '../assets/patagonia.png'
 import {
-    motion,
-    useScroll,
-    useTransform,
-    useReducedMotion,
+  motion,
+  useScroll,
+  useTransform,
+  useReducedMotion,
 } from 'motion/react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
-
+import { useTranslation } from 'react-i18next'
 
 export default function Hero() {
-    const heroRef = useRef<HTMLElement>(null)
-    const reduceMotion = useReducedMotion()
+  const heroRef = useRef<HTMLElement>(null)
+  const reduceMotion = useReducedMotion()
+  const { i18n } = useTranslation()
+  const isSpanish = i18n.language.startsWith('es')
 
-    const { scrollYProgress } = useScroll({
+  const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
-    })
+  })
 
-    const scale = useTransform(
+  const scale = useTransform(
     scrollYProgress,
     [0, 1],
     [1, 1.3]
-)
+  )
 
-    const y = useTransform(
+  const y = useTransform(
     scrollYProgress,
     [0, 1],
     [0, 180]
-)
+  )
 
-    const opacity = useTransform(
+  const opacity = useTransform(
     scrollYProgress,
     [0, 0.8],
     [1, 0]
-    )
+  )
 
-return (
+  return (
     <section
-        id="inicio"
-        ref={heroRef}
-        className="relative min-h-svh overflow-hidden
+      id="inicio"
+      ref={heroRef}
+      className="relative min-h-svh overflow-hidden
         flex items-center justify-center"
     >
-        <motion.div
+      <motion.div
         style={{
-            scale: reduceMotion ? 1 : scale,
+          scale: reduceMotion ? 1 : scale,
         }}
         className="absolute inset-0"
-    >
+      >
         <img
-            src={patagonia}
-            alt="Paisaje de la Patagonia"
-            className="h-full w-full object-cover"
+          src={patagonia}
+          alt={isSpanish
+            ? 'Paisaje de la Patagonia'
+            : 'Patagonian landscape'}
+          className="h-full w-full object-cover"
         />
 
         <div className="absolute inset-0
@@ -127,7 +131,9 @@ return (
             tracking-widest text-pink-300 md:text-4xl
             drop-shadow-[0_0_20px_#ff5c9a80]"
         >
-          Soluciones Tecnológicas
+          {isSpanish
+            ? 'Soluciones Tecnológicas'
+            : 'Technology Solutions'}
         </motion.h2>
 
         <motion.p
@@ -139,7 +145,9 @@ return (
           }}
           className="mt-8 text-xl text-white/90 md:text-3xl"
         >
-          Desarrollamos ideas que te potencian.
+          {isSpanish
+            ? 'Desarrollamos ideas que te potencian.'
+            : 'We develop ideas that empower you.'}
         </motion.p>
 
         <motion.p
@@ -167,7 +175,9 @@ return (
               shadow-[0_0_35px_#ff5c9a50]
               hover:bg-pink-300"
           >
-            Explorar proyectos
+            {isSpanish
+              ? 'Explorar proyectos'
+              : 'Explore projects'}
             <ArrowUpRight size={20} />
           </a>
 
@@ -177,14 +187,18 @@ return (
               bg-white/5 px-8 py-4 backdrop-blur-xl
               transition-colors hover:border-pink-400"
           >
-            Trabajemos juntos
+            {isSpanish
+              ? 'Trabajemos juntos'
+              : "Let's work together"}
           </a>
         </motion.div>
       </motion.div>
 
       <motion.a
         href="#servicios"
-        aria-label="Explorar servicios"
+        aria-label={isSpanish
+          ? 'Explorar servicios'
+          : 'Explore services'}
         animate={reduceMotion ? undefined : { y: [0, 10, 0] }}
         transition={{
           duration: 2,

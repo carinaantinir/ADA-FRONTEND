@@ -12,6 +12,7 @@ import TechStack from './components/TechStack'
 
 function App() {
   const preferences = usePreferences()
+  const isSpanish = preferences.language === 'es'
 
   const [pendingTheme, setPendingTheme] = useState<
     'light' | 'dark' | null
@@ -57,23 +58,25 @@ function App() {
         <AnimatedSection id="sobre-mi">
           <div className="text-center">
             <span className="text-pink-400 tracking-[0.4em]">
-              IDENTIDAD
+              {isSpanish ? 'IDENTIDAD' : 'IDENTITY'}
             </span>
 
             <h2 className="mt-4 text-5xl md:text-7xl font-light">
-              Sobre mí
+              {isSpanish ? 'Sobre mí' : 'About me'}
             </h2>
 
             <p className="mx-auto mt-8 max-w-2xl text-xl
               leading-relaxed text-gray-300">
-              Soy Carina Antiñir, desarrolladora Full Stack
-              y Licenciada en Hemoterapia.
+              {isSpanish
+                ? 'Soy Carina Antiñir, desarrolladora Full Stack y Licenciada en Hemoterapia.'
+                : "I'm Carina Antiñir, a Full Stack Developer with a bachelor's degree in Hemotherapy."}
             </p>
 
             <blockquote className="mx-auto mt-10 max-w-2xl
               text-2xl italic text-pink-300">
-              “La tecnología también puede cuidar vidas
-              cuando nace de la experiencia real.”
+              {isSpanish
+                ? '“La tecnología también puede cuidar vidas cuando nace de la experiencia real.”'
+                : '“Technology can also protect lives when it is born from real-world experience.”'}
             </blockquote>
           </div>
         </AnimatedSection>
@@ -84,11 +87,15 @@ function App() {
           px-6 py-10 text-center">
 
           <p className="text-pink-300">
-            Carina Antiñir | Soluciones Tecnológicas
+            {isSpanish
+              ? 'Carina Antiñir | Soluciones Tecnológicas'
+              : 'Carina Antiñir | Technology Solutions'}
           </p>
 
           <p className="mt-3 text-sm text-gray-400">
-            Bariloche · Patagonia Argentina
+            {isSpanish
+              ? 'Bariloche · Patagonia Argentina'
+              : 'Bariloche · Argentine Patagonia'}
           </p>
 
           <p className="mt-4 text-xs text-gray-500">

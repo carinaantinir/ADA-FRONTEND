@@ -2,17 +2,18 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { motion, useReducedMotion } from 'motion/react'
 import { MessageCircle, Send, Mail, MapPin } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { contactSchema } from '../schemas/contactSchema'
 import type { ContactFormData } from '../schemas/contactSchema'
 
 const services = [
-  'Desarrollo Full Stack',
-  'Diseño UX/UI',
-  'Automatización',
-  'Inteligencia Artificial',
-  'Seguridad Digital',
-  'Digital Health',
-  'Otro proyecto',
+  { es: 'Desarrollo Full Stack', en: 'Full Stack Development' },
+  { es: 'Diseño UX/UI', en: 'UX/UI Design' },
+  { es: 'Automatización', en: 'Automation' },
+  { es: 'Inteligencia Artificial', en: 'Artificial Intelligence' },
+  { es: 'Seguridad Digital', en: 'Digital Security' },
+  { es: 'Digital Health', en: 'Digital Health' },
+  { es: 'Otro proyecto', en: 'Other project' },
 ]
 
 const fieldClass = `w-full rounded-xl border border-white/15
@@ -22,6 +23,8 @@ const fieldClass = `w-full rounded-xl border border-white/15
 
 export default function Contact() {
   const reduceMotion = useReducedMotion()
+  const { i18n } = useTranslation()
+  const isSpanish = i18n.language.startsWith('es')
 
   const phone = import.meta.env.VITE_WHATSAPP_NUMBER ?? ''
   const validPhone = /^\d{8,15}$/.test(phone)
@@ -43,15 +46,33 @@ export default function Contact() {
   function onSubmit(data: ContactFormData) {
     if (!validPhone) return
 
-    const message = [
-      '¡Hola, Carina!',
-      '',
-      `Mi nombre es ${data.name}.`,
-      `Email: ${data.email}`,
-      `Servicio: ${data.service}`,
-      '',
-      `Mi proyecto: ${data.message}`,
-    ].join('\n')
+    const selectedService = services.find(
+      service => service.es === data.service
+    )
+
+    const serviceName = isSpanish
+      ? data.service
+      : selectedService?.en ?? data.service
+
+    const message = isSpanish
+      ? [
+          '¡Hola, Carina!',
+          '',
+          `Mi nombre es ${data.name}.`,
+          `Email: ${data.email}`,
+          `Servicio: ${serviceName}`,
+          '',
+          `Mi proyecto: ${data.message}`,
+        ].join('\n')
+      : [
+          'Hello, Carina!',
+          '',
+          `My name is ${data.name}.`,
+          `Email: ${data.email}`,
+          `Service: ${serviceName}`,
+          '',
+          `My project: ${data.message}`,
+        ].join('\n')
 
     const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
 
@@ -84,20 +105,21 @@ export default function Contact() {
           transition={{ duration: reduceMotion ? 0 : 0.8 }}
         >
           <span className="text-sm tracking-[0.4em] text-pink-400">
-            CONTACTO
+            {isSpanish ? 'CONTACTO' : 'CONTACT'}
           </span>
 
           <h2 className="mt-6 text-5xl font-light md:text-7xl">
-            Construyamos
+            {isSpanish ? 'Construyamos' : "Let's build"}
             <span className="block text-pink-400">
-              tu próxima idea.
+              {isSpanish ? 'tu próxima idea.' : 'your next idea.'}
             </span>
           </h2>
 
           <p className="mt-8 max-w-lg text-xl
             leading-relaxed text-gray-400">
-            Contame qué necesitás y encontremos juntos
-            la solución tecnológica para tu proyecto.
+            {isSpanish
+              ? 'Contame qué necesitás y encontremos juntos la solución tecnológica para tu proyecto.'
+              : "Tell me what you need and let's find the right technology solution for your project."}
           </p>
 
           <div className="mt-10 space-y-6">
@@ -121,12 +143,14 @@ export default function Contact() {
                 text-gray-300 transition-colors hover:text-pink-400"
             >
               <Mail className="text-pink-400" />
-              Correo electrónico
+              {isSpanish ? 'Correo electrónico' : 'Email'}
             </a>
 
             <div className="flex items-center gap-4 text-gray-300">
               <MapPin className="text-pink-400" />
-              Bariloche · Patagonia Argentina
+              {isSpanish
+                ? 'Bariloche · Patagonia Argentina'
+                : 'Bariloche · Argentine Patagonia'}
             </div>
 
           </div>
@@ -146,48 +170,52 @@ export default function Contact() {
         >
           <div>
             <label htmlFor="name" className="mb-2 block text-sm">
-              Nombre
+              {isSpanish ? 'Nombre' : 'Name'}
             </label>
 
             <input
               id="name"
               autoComplete="name"
-              placeholder="Tu nombre"
+              placeholder={isSpanish ? 'Tu nombre' : 'Your name'}
               {...register('name')}
               className={fieldClass}
             />
 
             {errors.name && (
               <p className="mt-2 text-sm text-pink-400">
-                {errors.name.message}
+                {isSpanish
+                  ? errors.name.message
+                  : 'Please enter a valid name.'}
               </p>
             )}
           </div>
 
           <div>
             <label htmlFor="email" className="mb-2 block text-sm">
-              Correo electrónico
+              {isSpanish ? 'Correo electrónico' : 'Email'}
             </label>
 
             <input
               id="email"
               type="email"
               autoComplete="email"
-              placeholder="tu@email.com"
+              placeholder={isSpanish ? 'tu@email.com' : 'you@email.com'}
               {...register('email')}
               className={fieldClass}
             />
 
             {errors.email && (
               <p className="mt-2 text-sm text-pink-400">
-                {errors.email.message}
+                {isSpanish
+                  ? errors.email.message
+                  : 'Please enter a valid email address.'}
               </p>
             )}
           </div>
 
           <div>
             <label htmlFor="service" className="mb-2 block text-sm">
-              Servicio
+              {isSpanish ? 'Servicio' : 'Service'}
             </label>
 
             <select
@@ -196,43 +224,53 @@ export default function Contact() {
               className={fieldClass}
             >
               <option value="" className="bg-[#101322]">
-                Seleccioná un servicio
+                {isSpanish
+                  ? 'Seleccioná un servicio'
+                  : 'Select a service'}
               </option>
 
               {services.map((service) => (
                 <option
-                  key={service}
-                  value={service}
+                  key={service.es}
+                  value={service.es}
                   className="bg-[#101322]"
                 >
-                  {service}
+                  {isSpanish ? service.es : service.en}
                 </option>
               ))}
             </select>
 
             {errors.service && (
               <p className="mt-2 text-sm text-pink-400">
-                {errors.service.message}
+                {isSpanish
+                  ? errors.service.message
+                  : 'Please select a service.'}
               </p>
             )}
           </div>
 
           <div>
             <label htmlFor="message" className="mb-2 block text-sm">
-              Contame sobre tu proyecto
+              {isSpanish
+                ? 'Contame sobre tu proyecto'
+                : 'Tell me about your project'}
             </label>
 
             <textarea
               id="message"
               rows={5}
-              placeholder="¿Qué te gustaría desarrollar?"
+              placeholder={isSpanish
+                ? '¿Qué te gustaría desarrollar?'
+                : 'What would you like to develop?'}
               {...register('message')}
               className={`${fieldClass} resize-y`}
             />
 
             {errors.message && (
               <p className="mt-2 text-sm text-pink-400">
-                {errors.message.message}
+                {isSpanish
+                  ? errors.message.message
+                  : 'Please enter a message between 10 and 1500 characters.'}
               </p>
             )}
           </div>
@@ -249,17 +287,23 @@ export default function Contact() {
               transition-colors hover:bg-pink-300
               disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Enviar consulta por WhatsApp
+            {isSpanish
+              ? 'Enviar consulta por WhatsApp'
+              : 'Send inquiry via WhatsApp'}
             <Send size={20} />
           </motion.button>
 
           <p className="text-center text-xs text-gray-400">
-            Se abrirá WhatsApp con tu consulta preparada.
+            {isSpanish
+              ? 'Se abrirá WhatsApp con tu consulta preparada.'
+              : 'WhatsApp will open with your inquiry ready to send.'}
           </p>
 
           {!validPhone && (
             <p role="alert" className="text-center text-sm text-pink-400">
-              WhatsApp no está configurado correctamente.
+              {isSpanish
+                ? 'WhatsApp no está configurado correctamente.'
+                : 'WhatsApp is not configured correctly.'}
             </p>
           )}
         </motion.form>

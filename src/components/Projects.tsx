@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
+import { useTranslation } from 'react-i18next'
 import ProjectCard from './ProjectCard'
 import { projects } from '../data/projects'
 
@@ -10,6 +11,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 export default function Projects() {
   const sectionRef = useRef<HTMLElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
+  const { i18n } = useTranslation()
+  const isSpanish = i18n.language.startsWith('es')
 
   useGSAP(() => {
     const track = trackRef.current
@@ -58,7 +61,7 @@ export default function Projects() {
         </span>
 
         <h2 className="mt-3 text-5xl md:text-7xl font-light">
-          Proyectos
+          {isSpanish ? 'Proyectos' : 'Projects'}
         </h2>
       </div>
 
@@ -71,9 +74,9 @@ export default function Projects() {
           <ProjectCard
             key={project.id}
             project={project}
-            />
+          />
         ))}
-        </div>
+      </div>
     </section>
-)
+  )
 }

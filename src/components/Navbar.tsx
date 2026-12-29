@@ -1,14 +1,14 @@
-
 import { useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import { Menu, X, ArrowUpRight, Sun, Moon } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import type { usePreferences } from '../hooks/usePreferences'
 
 const links = [
-  { name: 'Inicio', href: '#inicio' },
-  { name: 'Soluciones', href: '#servicios' },
-  { name: 'Proyectos', href: '#proyectos' },
-  { name: 'Sobre mí', href: '#sobre-mi' },
+  { name: 'nav.home', href: '#inicio' },
+  { name: 'nav.services', href: '#servicios' },
+  { name: 'nav.projects', href: '#proyectos' },
+  { name: 'nav.about', href: '#sobre-mi' },
 ]
 
 export default function Navbar(
@@ -18,6 +18,8 @@ export default function Navbar(
 ) {
   const [isOpen, setIsOpen] = useState(false)
   const reduceMotion = useReducedMotion()
+  const { t } = useTranslation()
+  const isSpanish = preferences.language === 'es'
 
   return (
     <motion.header
@@ -27,7 +29,7 @@ export default function Navbar(
       className="fixed inset-x-0 top-5 z-50 px-4 md:px-10"
     >
       <nav
-        aria-label="Navegación principal"
+        aria-label={isSpanish ? 'Navegación principal' : 'Main navigation'}
         className="mx-auto flex max-w-7xl items-center
           justify-between gap-3 rounded-full border border-white/15
           bg-[#101322]/60 px-6 py-4 text-white backdrop-blur-2xl
@@ -44,7 +46,9 @@ export default function Navbar(
 
           <span className="hidden text-xs tracking-[0.2em]
             text-gray-300 xl:block">
-            SOLUCIONES TECNOLÓGICAS
+            {isSpanish
+              ? 'SOLUCIONES TECNOLÓGICAS'
+              : 'TECHNOLOGY SOLUTIONS'}
           </span>
         </a>
 
@@ -56,7 +60,9 @@ export default function Navbar(
               className="group relative text-sm text-gray-300
                 transition-colors hover:text-pink-300"
             >
-              {link.name}
+              {link.name === 'nav.services'
+                ? isSpanish ? 'Soluciones' : 'Solutions'
+                : t(link.name)}
 
               <span className="absolute -bottom-2 left-0
                 h-px w-0 bg-pink-400 transition-all
@@ -107,13 +113,17 @@ export default function Navbar(
               hover:bg-pink-400 hover:text-[#101322]
               hover:shadow-[0_0_25px_#ff5c9a60] lg:flex"
           >
-            Contacto
+            {t('nav.contact')}
             <ArrowUpRight size={16} />
           </a>
 
           <button
             type="button"
-            aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-label={
+              isOpen
+                ? isSpanish ? 'Cerrar menú' : 'Close menu'
+                : isSpanish ? 'Abrir menú' : 'Open menu'
+            }
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
             onClick={() => setIsOpen((previous) => !previous)}
@@ -147,7 +157,9 @@ export default function Navbar(
                 className="text-xl font-light transition-colors
                   hover:text-pink-400"
               >
-                {link.name}
+                {link.name === 'nav.services'
+                  ? isSpanish ? 'Soluciones' : 'Solutions'
+                  : t(link.name)}
               </a>
             ))}
 
@@ -156,7 +168,7 @@ export default function Navbar(
               onClick={() => setIsOpen(false)}
               className="flex items-center gap-3 text-xl text-pink-400"
             >
-              Contacto
+              {t('nav.contact')}
               <ArrowUpRight size={20} />
             </a>
           </motion.div>

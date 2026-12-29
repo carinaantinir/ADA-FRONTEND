@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import i18n from '../i18n'
 
 type Theme = "light" | "dark";
 type Language = "es" | "en";
@@ -28,9 +29,10 @@ export function usePreferences() {
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.lang = language;
-    localStorage.setItem("language", language);
-  }, [language]);
+  document.documentElement.lang = language
+  localStorage.setItem('language', language)
+  void i18n.changeLanguage(language)
+}, [language])
 
   return { theme, setTheme, language, setLanguage };
 }
