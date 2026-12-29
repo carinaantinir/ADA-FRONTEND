@@ -84,7 +84,7 @@ export default function Contact() {
           transition={{ duration: reduceMotion ? 0 : 0.8 }}
         >
           <span className="text-sm tracking-[0.4em] text-pink-400">
-            05 / CONTACTO
+            CONTACTO
           </span>
 
           <h2 className="mt-6 text-5xl font-light md:text-7xl">

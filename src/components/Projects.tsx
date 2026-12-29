@@ -54,7 +54,7 @@ export default function Projects() {
     >
       <div className="px-8 mb-8">
         <span className="text-pink-400 tracking-[0.4em]">
-          03 / PORTFOLIO
+          PORTFOLIO
         </span>
 
         <h2 className="mt-3 text-5xl md:text-7xl font-light">

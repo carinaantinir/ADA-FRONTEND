@@ -140,3 +140,157 @@ body {
     transition: none;
   }
 }
+:root[data-theme="light"] {
+  --surface: #fff5fa;
+  --foreground: #241b38;
+  --muted: #51445f;
+  --card: #f2e8f7;
+  --border: #d8c5e5;
+}
+
+[data-theme="light"] nav {
+  background-color: rgba(255, 245, 250, 0.85);
+  color: var(--foreground);
+}
+
+[data-theme="light"] #proyectos {
+  background-color: var(--surface);
+}
+
+[data-theme="light"] .service-card,
+[data-theme="light"] .project-card {
+  background-color: var(--card);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+[data-theme="light"] :is(
+  #servicios,
+  #proyectos,
+  #sobre-mi,
+  #contacto,
+  footer,
+  nav
+) :is(
+  .text-gray-300,
+  .text-gray-400,
+  .text-gray-500,
+  .text-white
+) {
+  color: var(--muted);
+}
+
+[data-theme="light"] :is(
+  #servicios,
+  #proyectos,
+  #sobre-mi,
+  #contacto,
+  footer
+) :is(
+  .text-pink-200,
+  .text-pink-300,
+  .text-pink-400
+) {
+  color: #a33b79;
+}
+
+[data-theme="light"] .project-card .bg-linear-to-br {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 245, 250, 0.25),
+    rgba(242, 232, 247, 0.85),
+    #f2e8f7
+  );
+}
+
+[data-theme="light"] :is(input, textarea, select, option) {
+  background-color: #fffafd;
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+[data-theme="light"] #inicio .bg-linear-to-t {
+  background: linear-gradient(
+    to top,
+    #fff5fa,
+    rgba(255, 245, 250, 0.15),
+    rgba(36, 27, 56, 0.2)
+  );
+}
+:root[data-theme="light"] {
+  --surface: #fff5fa;
+  --foreground: #241b38;
+  --muted: #51445f;
+  --card: #f2e8f7;
+  --border: #d8c5e5;
+}
+
+[data-theme="light"] nav {
+  background-color: rgba(255, 245, 250, 0.85);
+  color: var(--foreground);
+}
+
+[data-theme="light"] #proyectos {
+  background-color: var(--surface);
+}
+
+[data-theme="light"] .service-card,
+[data-theme="light"] .project-card {
+  background-color: var(--card);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+[data-theme="light"] :is(
+  #servicios,
+  #proyectos,
+  #sobre-mi,
+  #contacto,
+  footer,
+  nav
+) :is(
+  .text-gray-300,
+  .text-gray-400,
+  .text-gray-500,
+  .text-white
+) {
+  color: var(--muted);
+}
+
+[data-theme="light"] :is(
+  #servicios,
+  #proyectos,
+  #sobre-mi,
+  #contacto,
+  footer
+) :is(
+  .text-pink-200,
+  .text-pink-300,
+  .text-pink-400
+) {
+  color: #a33b79;
+}
+
+[data-theme="light"] .project-card .bg-linear-to-br {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 245, 250, 0.25),
+    rgba(242, 232, 247, 0.85),
+    #f2e8f7
+  );
+}
+
+[data-theme="light"] :is(input, textarea, select, option) {
+  background-color: #fffafd;
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+[data-theme="light"] #inicio .bg-linear-to-t {
+  background: linear-gradient(
+    to top,
+    #fff5fa,
+    rgba(255, 245, 250, 0.15),
+    rgba(36, 27, 56, 0.2)
+  );
+}

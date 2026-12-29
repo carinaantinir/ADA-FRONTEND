@@ -65,7 +65,7 @@ export default function About() {
           transition={{ duration: reduceMotion ? 0 : 0.9 }}
         >
           <span className="text-sm tracking-[0.4em] text-pink-400">
-            04 / IDENTIDAD
+            IDENTIDAD
           </span>
 
           <h2 className="mt-6 text-5xl font-light md:text-7xl">

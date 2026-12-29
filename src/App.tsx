@@ -45,7 +45,7 @@ function App() {
         <AnimatedSection id="sobre-mi">
           <div className="text-center">
             <span className="text-pink-400 tracking-[0.4em]">
-              04 / IDENTIDAD
+              IDENTIDAD
             </span>
 
             <h2 className="mt-4 text-5xl md:text-7xl font-light">

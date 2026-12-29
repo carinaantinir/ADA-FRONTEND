@@ -85,7 +85,7 @@ export default function Services() {
         className="relative mb-16"
       >
         <span className="text-sm tracking-[0.4em] text-pink-400">
-          02 / SOLUCIONES
+          SOLUCIONES
         </span>
 
         <h2 className="mt-5 text-5xl font-light md:text-7xl">
@@ -142,9 +142,6 @@ export default function Services() {
                     className="text-pink-400"
                   />
 
-                  <span className="text-sm tracking-widest text-gray-500">
-                    {service.number}
-                  </span>
                 </div>
 
                 <h3 className="mt-8 text-2xl font-light">
