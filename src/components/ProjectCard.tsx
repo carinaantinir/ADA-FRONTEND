@@ -1,69 +1,89 @@
-import { motion } from 'motion/react'
-import { ArrowUpRight } from 'lucide-react'
+import { motion, useReducedMotion } from 'motion/react'
+import { Code2, ArrowUpRight } from 'lucide-react'
 import type { Project } from '../data/projects'
 
-interface Props {
-    project: Project
+interface ProjectCardProps {
+  project: Project
 }
 
-export default function ProjectCard({ project }: Props) {
-    return (
+export default function ProjectCard({ project }: ProjectCardProps) {
+  const reduceMotion = useReducedMotion()
+
+  return (
     <motion.article
-        whileHover={{ y: -8 }}
-        className="group relative h-[65vh] min-h-[420px]
-        w-[85vw] md:w-[65vw] shrink-0 overflow-hidden
-        rounded-3xl border border-pink-400/20
-        bg-[#241B38]
-        transition-shadow duration-500
-        hover:shadow-[0_0_45px_#ff5c9a40]"
+      whileHover={reduceMotion ? undefined : { y: -8 }}
+      className="group relative flex min-h-[500px]
+        w-[85vw] shrink-0 flex-col justify-end
+        overflow-hidden rounded-3xl border border-pink-400/20
+        bg-[#241B38] md:w-[65vw]"
     >
-        <img
+      <img
         src={`${import.meta.env.BASE_URL}${project.image}`}
         alt={project.title}
+        loading="lazy"
+        onError={(event) => {
+          event.currentTarget.style.display = 'none'
+        }}
         className="absolute inset-0 h-full w-full
-        object-cover transition-transform duration-1000
-        group-hover:scale-110"
-        />
+          object-cover transition-transform duration-700
+          motion-safe:group-hover:scale-105"
+      />
 
-        <div className="absolute inset-0 bg-linear-to-t
-        from-black via-black/60 to-transparent"
-        />
+      <div className="absolute inset-0 bg-linear-to-br
+        from-violet-950/30 via-[#101322]/50 to-[#101322]"
+      />
 
-        <div className="absolute right-8 top-8
-        rounded-full border border-white/30
-        bg-black/20 p-4 backdrop-blur-md"
-        >
-        <ArrowUpRight size={28} />
-        </div>
+      <div className="relative z-10 p-8 md:p-12">
 
-        <div className="absolute bottom-0 w-full p-8 md:p-12">
-
-        <span className="text-sm uppercase
-            tracking-[0.3em] text-pink-400">
-            {project.category}
+        <span className="text-xs uppercase tracking-[0.3em]
+          text-pink-300">
+          {project.category}
         </span>
 
-        <h3 className="mt-4 text-4xl md:text-6xl font-light">
-            {project.title}
+        <h3 className="mt-4 text-4xl font-light md:text-6xl">
+          {project.title}
         </h3>
 
-        <p className="mt-4 max-w-xl text-gray-300">
-            {project.description}
+        <p className="mt-5 max-w-2xl text-lg
+          leading-relaxed text-gray-300">
+          {project.description}
         </p>
 
-        <div className="mt-6 flex flex-wrap gap-3">
-            {project.technologies.map((technology) => (
+        <div className="mt-6 flex flex-wrap gap-2">
+          {project.technologies.map((technology) => (
             <span
-            key={technology}
-            className="rounded-full border border-white/20
-            bg-white/10 px-4 py-2 text-xs backdrop-blur-md"
+              key={technology}
+              className="rounded-full border border-white/15
+                bg-white/5 px-4 py-2 text-xs text-pink-200
+                backdrop-blur-xl"
             >
-            {technology}
+              {technology}
             </span>
-        ))}
+          ))}
         </div>
 
-    </div>
+        <div className="mt-8 flex flex-wrap gap-4">
+          {project.repositories.map((repository) => (
+            <a
+              key={repository.url}
+              href={repository.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3
+                rounded-full border border-pink-400/40
+                bg-white/5 px-6 py-3 text-sm text-pink-300
+                backdrop-blur-xl transition-all duration-300
+                hover:bg-pink-400 hover:text-[#101322]
+                hover:shadow-[0_0_25px_#ff5c9a50]"
+            >
+                <Code2 size={19} />
+                {repository.label}
+                <ArrowUpRight size={16} />
+            </a>
+            ))}
+        </div>
+
+        </div>
     </motion.article>
     )
 }
