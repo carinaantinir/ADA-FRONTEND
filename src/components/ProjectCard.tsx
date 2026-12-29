@@ -1,18 +1,18 @@
-import { motion, useReducedMotion } from 'motion/react'
-import { Code2, ArrowUpRight } from 'lucide-react'
-import type { Project } from '../data/projects'
+import { motion, useReducedMotion } from "motion/react";
+import { Code2, ArrowUpRight } from "lucide-react";
+import type { Project } from "../data/projects";
 
 interface ProjectCardProps {
-  project: Project
+  project: Project;
 }
 
 export default function ProjectCard({ project }: ProjectCardProps) {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useReducedMotion();
 
   return (
     <motion.article
       whileHover={reduceMotion ? undefined : { y: -8 }}
-      className="group relative flex min-h-[500px]
+      className="project-card group relative flex min-h-[500px]
         w-[85vw] shrink-0 flex-col justify-end
         overflow-hidden rounded-3xl border border-pink-400/20
         bg-[#241B38] md:w-[65vw]"
@@ -22,21 +22,20 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         alt={project.title}
         loading="lazy"
         onError={(event) => {
-          event.currentTarget.style.display = 'none'
+          event.currentTarget.style.display = "none";
         }}
         className="absolute inset-0 h-full w-full
           object-cover transition-transform duration-700
           motion-safe:group-hover:scale-105"
       />
 
-      <div className="absolute inset-0 bg-linear-to-br
-        from-violet-950/30 via-[#101322]/50 to-[#101322]"
+      <div
+        className="absolute inset-0 bg-linear-to-br
+          from-violet-950/30 via-[#101322]/50 to-[#101322]"
       />
 
       <div className="relative z-10 p-8 md:p-12">
-
-        <span className="text-xs uppercase tracking-[0.3em]
-          text-pink-300">
+        <span className="text-xs uppercase tracking-[0.3em] text-pink-300">
           {project.category}
         </span>
 
@@ -44,8 +43,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           {project.title}
         </h3>
 
-        <p className="mt-5 max-w-2xl text-lg
-          leading-relaxed text-gray-300">
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-gray-300">
           {project.description}
         </p>
 
@@ -73,17 +71,15 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 rounded-full border border-pink-400/40
                 bg-white/5 px-6 py-3 text-sm text-pink-300
                 backdrop-blur-xl transition-all duration-300
-                hover:bg-pink-400 hover:text-[#101322]
-                hover:shadow-[0_0_25px_#ff5c9a50]"
+                hover:border-pink-400 hover:bg-pink-400/10"
             >
-                <Code2 size={19} />
-                {repository.label}
-                <ArrowUpRight size={16} />
+              <Code2 size={18} />
+              {repository.label}
+              <ArrowUpRight size={16} />
             </a>
-            ))}
+          ))}
         </div>
-
-        </div>
+      </div>
     </motion.article>
-    )
+  );
 }
