@@ -7,6 +7,7 @@ import { contactSchema } from '../schemas/contactSchema'
 import type { ContactFormData } from '../schemas/contactSchema'
 
 const services = [
+{ es: 'Desarrollo de Software a Medida', en: 'Custom Software Development'},  
   { es: 'Desarrollo Full Stack', en: 'Full Stack Development' },
   { es: 'Diseño UX/UI', en: 'UX/UI Design' },
   { es: 'Automatización', en: 'Automation' },
@@ -108,12 +109,12 @@ export default function Contact() {
             {isSpanish ? 'CONTACTO' : 'CONTACT'}
           </span>
 
-          <h2 className="mt-6 text-5xl font-light md:text-7xl">
-            {isSpanish ? 'Construyamos' : "Let's build"}
-            <span className="block text-pink-400">
-              {isSpanish ? 'tu próxima idea.' : 'your next idea.'}
-            </span>
-          </h2>
+        <h2 className="mt-6 text-5xl font-light md:text-7xl">
+  {isSpanish ? 'Todo empieza' : 'Everything starts'}
+  <span className="block text-pink-400">
+    {isSpanish ? 'aquí.' : 'here.'}
+  </span>
+</h2> 
 
           <p className="mt-8 max-w-lg text-xl
             leading-relaxed text-gray-400">

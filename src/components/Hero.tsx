@@ -132,8 +132,8 @@ export default function Hero() {
             drop-shadow-[0_0_20px_#ff5c9a80]"
         >
           {isSpanish
-            ? 'Soluciones Tecnológicas'
-            : 'Technology Solutions'}
+            ? 'Desarrollo de Software & Soluciones Tecnológicas'
+            : 'Software Development & Technology Solutions'}
         </motion.h2>
 
         <motion.p
@@ -145,9 +145,7 @@ export default function Hero() {
           }}
           className="mt-8 text-xl text-white/90 md:text-3xl"
         >
-          {isSpanish
-            ? 'Desarrollamos ideas que te potencian.'
-            : 'We develop ideas that empower you.'}
+          Beyond the interface.
         </motion.p>
 
         <motion.p
@@ -157,7 +155,7 @@ export default function Hero() {
           className="mt-6 text-xs uppercase
             tracking-[0.3em] text-gray-300 md:text-sm"
         >
-          Full Stack Developer · UX/UI
+          Full Stack Developer | Backend Focus
         </motion.p>
 
         <motion.div

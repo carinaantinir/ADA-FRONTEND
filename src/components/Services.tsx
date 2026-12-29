@@ -14,10 +14,10 @@ import {
 const services = [
   {
     number: '01',
-    title: 'Full Stack Development',
-    titleEn: 'Full Stack Development',
-    description: 'Aplicaciones web y sistemas personalizados.',
-    descriptionEn: 'Custom web applications and software systems.',
+    title: 'Desarrollo de Software a Medida',
+    titleEn: 'Custom Software Development',
+    description: 'Aplicaciones Full Stack, sistemas de gestión, APIs, arquitectura Backend y bases de datos adaptadas a tu negocio.',
+    descriptionEn: 'Full Stack applications, management systems, APIs, Backend architecture and databases tailored to your business.',
     icon: Code2,
   },
   {
@@ -99,19 +99,21 @@ export default function Services() {
           {isSpanish ? 'SOLUCIONES' : 'SOLUTIONS'}
         </span>
 
-        <h2 className="mt-5 text-5xl font-light md:text-7xl">
-          {isSpanish ? 'Ideas que se' : 'Ideas that'}
-          <span className="block text-pink-400">
-            {isSpanish
-              ? 'convierten en soluciones.'
-              : 'become solutions.'}
-          </span>
-        </h2>
+      <h2 className="mt-5 text-5xl font-light md:text-7xl">
+  {isSpanish
+    ? 'Creamos mundos digitales.'
+    : 'We create digital worlds.'}
+  <span className="block text-pink-400">
+    {isSpanish
+      ? 'Desarrollamos soluciones reales.'
+      : 'We build real solutions.'}
+  </span>
+</h2>
 
         <p className="mt-6 max-w-xl text-lg text-gray-400">
           {isSpanish
-            ? 'Desarrollo, diseño y tecnología para potenciar tus proyectos.'
-            : 'Development, design and technology to empower your projects.'}
+            ? 'Desarrollo de software, diseño y tecnología para potenciar tus proyectos.'
+            : 'Software development, design and technology to empower your projects.'}
         </p>
       </motion.div>
 
