@@ -104,3 +104,39 @@ section[id] {
     transition: none;
   }
 }
+
+:root {
+  color-scheme: dark;
+  --surface: #101322;
+  --foreground: #ffffff;
+  --muted: #d1d5db;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --surface: #fff5fa;
+  --foreground: #241b38;
+  --muted: #51445f;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+
+main {
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+
+main,
+body {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main,
+  body {
+    transition: none;
+  }
+}

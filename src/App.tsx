@@ -1,17 +1,41 @@
+
+import { useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Services from './components/Services'
 import Projects from './components/Projects'
 import AnimatedSection from './components/AnimatedSection'
 import Contact from './components/Contact'
+import Mystique from './components/Mystique'
+import { usePreferences } from './hooks/usePreferences'
 
 function App() {
+  const preferences = usePreferences()
+
+  const [pendingTheme, setPendingTheme] = useState<
+    'light' | 'dark' | null
+  >(null)
+
+  function transformTheme(theme: 'light' | 'dark') {
+    if (pendingTheme || theme === preferences.theme) return
+    setPendingTheme(theme)
+  }
+
   return (
     <>
-      <Navbar />
+      <Navbar
+        {...preferences}
+        setTheme={transformTheme}
+      />
 
-      <main className="bg-[#101322] text-white overflow-x-clip">
+      {pendingTheme && (
+        <Mystique
+          onReveal={() => preferences.setTheme(pendingTheme)}
+          onComplete={() => setPendingTheme(null)}
+        />
+      )}
 
+      <main className="overflow-x-clip">
         <Hero />
 
         <Services />
@@ -20,7 +44,6 @@ function App() {
 
         <AnimatedSection id="sobre-mi">
           <div className="text-center">
-
             <span className="text-pink-400 tracking-[0.4em]">
               04 / IDENTIDAD
             </span>
@@ -40,7 +63,6 @@ function App() {
               “La tecnología también puede cuidar vidas
               cuando nace de la experiencia real.”
             </blockquote>
-
           </div>
         </AnimatedSection>
 
@@ -60,9 +82,7 @@ function App() {
           <p className="mt-4 text-xs text-gray-500">
             © {new Date().getFullYear()} Carina Antiñir
           </p>
-
         </footer>
-
       </main>
     </>
   )
