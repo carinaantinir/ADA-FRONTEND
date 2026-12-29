@@ -294,3 +294,13 @@ body {
     rgba(36, 27, 56, 0.2)
   );
 }
+
+html:active-view-transition * {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 1.2s;
+  animation-timing-function: ease-in-out;
+}

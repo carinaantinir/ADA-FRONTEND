@@ -1,24 +1,44 @@
-
-import { useState } from 'react'
+import { useRef } from 'react'
+import { flushSync } from 'react-dom'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Services from './components/Services'
 import Projects from './components/Projects'
 import AnimatedSection from './components/AnimatedSection'
 import Contact from './components/Contact'
-import Mystique from './components/Mystique'
+import MystiqueSurface from './components/MystiqueSurface'
 import { usePreferences } from './hooks/usePreferences'
 
 function App() {
   const preferences = usePreferences()
+  const transitioning = useRef(false)
 
-  const [pendingTheme, setPendingTheme] = useState<
-    'light' | 'dark' | null
-  >(null)
+  async function transformTheme(theme: 'light' | 'dark') {
+    if (transitioning.current || theme === preferences.theme) return
 
-  function transformTheme(theme: 'light' | 'dark') {
-    if (pendingTheme || theme === preferences.theme) return
-    setPendingTheme(theme)
+    function updateTheme() {
+      flushSync(() => {
+        document.documentElement.dataset.theme = theme
+        preferences.setTheme(theme)
+      })
+    }
+
+    if (
+      !document.startViewTransition ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      updateTheme()
+      return
+    }
+
+    transitioning.current = true
+
+    try {
+      const transition = document.startViewTransition(updateTheme)
+      await transition.finished
+    } finally {
+      transitioning.current = false
+    }
   }
 
   return (
@@ -28,15 +48,10 @@ function App() {
         setTheme={transformTheme}
       />
 
-      {pendingTheme && (
-        <Mystique
-          onReveal={() => preferences.setTheme(pendingTheme)}
-          onComplete={() => setPendingTheme(null)}
-        />
-      )}
-
       <main className="overflow-x-clip">
         <Hero />
+
+        <MystiqueSurface />
 
         <Services />
 
