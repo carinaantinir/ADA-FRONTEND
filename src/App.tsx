@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useState } from 'react'
 import { flushSync } from 'react-dom'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -6,39 +6,29 @@ import Services from './components/Services'
 import Projects from './components/Projects'
 import AnimatedSection from './components/AnimatedSection'
 import Contact from './components/Contact'
-import MystiqueSurface from './components/MystiqueSurface'
+import Mystique from './components/Mystique'
 import { usePreferences } from './hooks/usePreferences'
+import TechStack from './components/TechStack'
 
 function App() {
   const preferences = usePreferences()
-  const transitioning = useRef(false)
 
-  async function transformTheme(theme: 'light' | 'dark') {
-    if (transitioning.current || theme === preferences.theme) return
+  const [pendingTheme, setPendingTheme] = useState<
+    'light' | 'dark' | null
+  >(null)
 
-    function updateTheme() {
-      flushSync(() => {
-        document.documentElement.dataset.theme = theme
-        preferences.setTheme(theme)
-      })
-    }
+  function transformTheme(theme: 'light' | 'dark') {
+    if (pendingTheme || theme === preferences.theme) return
+    setPendingTheme(theme)
+  }
 
-    if (
-      !document.startViewTransition ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      updateTheme()
-      return
-    }
+  function revealTheme() {
+    if (!pendingTheme) return
 
-    transitioning.current = true
-
-    try {
-      const transition = document.startViewTransition(updateTheme)
-      await transition.finished
-    } finally {
-      transitioning.current = false
-    }
+    flushSync(() => {
+      document.documentElement.dataset.theme = pendingTheme
+      preferences.setTheme(pendingTheme)
+    })
   }
 
   return (
@@ -48,12 +38,19 @@ function App() {
         setTheme={transformTheme}
       />
 
+      {pendingTheme && (
+        <Mystique
+          onReveal={revealTheme}
+          onComplete={() => setPendingTheme(null)}
+        />
+      )}
+
       <main className="overflow-x-clip">
         <Hero />
 
-        <MystiqueSurface />
-
         <Services />
+
+        <TechStack />
 
         <Projects />
 
