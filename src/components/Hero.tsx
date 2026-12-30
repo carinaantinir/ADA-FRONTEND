@@ -1,10 +1,12 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import patagonia from '../assets/patagonia.webp'
 import {
   motion,
   useScroll,
   useTransform,
   useReducedMotion,
+  useInView,
+  useAnimationControls,
 } from 'motion/react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -12,8 +14,82 @@ import { useTranslation } from 'react-i18next'
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null)
   const reduceMotion = useReducedMotion()
+  const isInView = useInView(heroRef)
+  const glowControls = useAnimationControls()
+  const arrowControls = useAnimationControls()
+
   const { i18n } = useTranslation()
   const isSpanish = i18n.language.startsWith('es')
+
+  useEffect(() => {
+    let running = false
+
+    function syncAnimations() {
+      const shouldRun =
+        isInView && !document.hidden && !reduceMotion
+
+      if (shouldRun === running) return
+
+      running = shouldRun
+
+      if (!shouldRun) {
+        glowControls.stop()
+        arrowControls.stop()
+        return
+      }
+
+      void glowControls.start({
+        x: [0, 100, 0],
+        y: [0, -50, 0],
+        opacity: [0.2, 0.5, 0.2],
+        transition: {
+          duration: 12,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        },
+      })
+
+      void arrowControls.start({
+        y: [0, 10, 0],
+        transition: {
+          duration: 2,
+          repeat: Infinity,
+        },
+      })
+    }
+
+    if (reduceMotion) {
+      glowControls.set({
+        x: 0,
+        y: 0,
+        opacity: 1,
+      })
+
+      arrowControls.set({ y: 0 })
+    }
+
+    syncAnimations()
+
+    document.addEventListener(
+      'visibilitychange',
+      syncAnimations,
+    )
+
+    return () => {
+      document.removeEventListener(
+        'visibilitychange',
+        syncAnimations,
+      )
+
+      glowControls.stop()
+      arrowControls.stop()
+    }
+  }, [
+    isInView,
+    reduceMotion,
+    glowControls,
+    arrowControls,
+  ])
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -56,6 +132,8 @@ export default function Hero() {
           alt={isSpanish
             ? 'Paisaje de la Patagonia'
             : 'Patagonian landscape'}
+          fetchPriority="high"
+          decoding="async"
           className="h-full w-full object-cover"
         />
 
@@ -66,16 +144,12 @@ export default function Hero() {
       </motion.div>
 
       <motion.div
-        animate={reduceMotion ? undefined : {
-          x: [0, 100, 0],
-          y: [0, -50, 0],
-          opacity: [0.2, 0.5, 0.2],
+        initial={reduceMotion ? false : {
+          x: 0,
+          y: 0,
+          opacity: 0.2,
         }}
-        transition={{
-          duration: 12,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
+        animate={glowControls}
         className="pointer-events-none absolute
           left-0 top-1/4 h-96 w-96 rounded-full
           bg-pink-500/30 blur-[150px]"
@@ -145,9 +219,9 @@ export default function Hero() {
           }}
           className="mt-8 text-xl text-white/90 md:text-3xl"
         >
-        
-        {isSpanish ? 'Más allá de la interfaz.' : 'Beyond the interface.'}
-
+          {isSpanish
+            ? 'Más allá de la interfaz.'
+            : 'Beyond the interface.'}
         </motion.p>
 
         <motion.p
@@ -199,11 +273,7 @@ export default function Hero() {
         aria-label={isSpanish
           ? 'Explorar servicios'
           : 'Explore services'}
-        animate={reduceMotion ? undefined : { y: [0, 10, 0] }}
-        transition={{
-          duration: 2,
-          repeat: Infinity,
-        }}
+        animate={arrowControls}
         className="absolute bottom-8 left-1/2 z-20
           -translate-x-1/2 rounded-full
           border border-pink-300/30 p-4 text-pink-300"
